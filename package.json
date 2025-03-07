@@ -1,0 +1,38 @@
+{
+  "name": "arium",
+  "version": "1.0.0",
+  "description": "A powerful dependency injection container that manages init order of factories and services. Allowing seamless lazy instantiation. Inspired by BottleJs.",
+  "main": "index.js",
+  "scripts": {
+    "test": "jester",
+    "build": "tsc"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Duongasaur/arium.git"
+  },
+  "keywords": [
+    "dependency-injection",
+    "lazy-loading",
+    "service-container",
+    "inversion-of-control",
+    "typescript",
+    "modular-architecture",
+    "scalable",
+    "react"
+  ],
+  "author": "Daniel Duong duongasaur.github.io",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Duongasaur/arium/issues"
+  },
+  "homepage": "https://github.com/Duongasaur/arium#readme",
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "jester": "^1.0.0",
+    "typescript": "^5.7.2"
+  },
+  "workspaces": [
+    "packages/*"
+  ]
+}
