@@ -1,0 +1,26 @@
+{
+  "name": "jester",
+  "version": "1.0.0",
+  "description": "Jest tooling",
+  "main": "index.js",
+  "bin": {
+    "jester": "./index.js"
+  },
+  "peerDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.2"
+  },
+  "devDependencies": {
+    "@babel/preset-env": "^7.26.9",
+    "@babel/preset-react": "^7.26.3",
+    "@babel/preset-typescript": "^7.26.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@types/jest": "^29.5.14",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "jest-nyancat-reporter": "^2.0.0",
+    "ts-jest": "^29.2.6"
+  },
+  "author": "",
+  "license": "MIT"
+}
