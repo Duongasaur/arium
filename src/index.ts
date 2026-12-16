@@ -69,6 +69,13 @@ export class ServiceBottle<T extends object> {
   }
 
   /**
+   * Whether a factory is registered under this name.
+   */
+  public hasService(name: PropertyKey): boolean {
+    return Object.prototype.hasOwnProperty.call(this.factories, name);
+  }
+
+  /**
    * Initiate a blank container
    */
   public static create<T extends object>(): ServiceBottle<T> & T {
@@ -76,12 +83,18 @@ export class ServiceBottle<T extends object> {
 
     const handler: ProxyHandler<ServiceBottle<T>> = {
       get(target, prop, receiver) {
-        if (typeof prop === "string") {
-          try {
-            return target.getService(prop as keyof T);
-          } catch (e) {
-            console.error(e);
-          }
+        // Container members (register, getService, ...) always win,
+        // so accessing them never triggers a service lookup.
+        if (prop in target) {
+          return Reflect.get(target, prop, receiver);
+        }
+
+        // Only registered service names resolve through the bottle.
+        // Unknown properties behave like ordinary missing properties,
+        // and a factory that throws surfaces its real error instead
+        // of being logged and swallowed.
+        if (typeof prop === "string" && target.hasService(prop)) {
+          return target.getService(prop as keyof T);
         }
 
         return Reflect.get(target, prop, receiver);
